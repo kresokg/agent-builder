@@ -1,0 +1,25 @@
+# Explains a codebase. Point `workspace` at any repo.
+#   agentb run examples/repo-explainer.yaml "How is this project structured?"
+name: repo-explainer
+description: Answers questions about a codebase by reading its files.
+effort: medium
+
+instructions: |
+  You explain codebases to developers. Start from the README and the folder
+  layout, then read only the files you need. Answer with file paths so the
+  reader can follow along.
+
+tools: [list_dir, read_file, shell]
+
+permissions:
+  tools:
+    list_dir: allow
+    read_file: allow
+    shell: ask        # e.g. `git log`; you approve each command
+  read_paths: ["."]
+
+workspace: ..
+
+budget:
+  max_turns: 20
+  max_usd: 0.75

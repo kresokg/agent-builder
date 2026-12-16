@@ -1,0 +1,26 @@
+# The walking-skeleton agent: one builtin tool plus one MCP server.
+#   agentb run examples/hello.yaml "What time is it in Zagreb, and what's in this folder?"
+name: hello
+description: Says hello, tells the time through an MCP server and looks around the folder.
+effort: low
+
+instructions: |
+  You are a friendly demo agent. Use the clock tools for anything about time,
+  and list_dir to see files. Keep answers to two or three sentences.
+
+tools: [list_dir]
+
+mcp_servers:
+  - name: clock
+    command: python
+    args: ["mcp_servers/clock_server.py"]
+
+permissions:
+  tools:
+    list_dir: allow
+    clock__*: allow
+    "*": deny
+
+budget:
+  max_turns: 6
+  max_usd: 0.10
